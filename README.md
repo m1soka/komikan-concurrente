@@ -6,6 +6,12 @@ hasta `M` partidas independientes. Un juez administra cada partida y crea trece
 hilos de piezas: un Puma y doce Perros. Si el tablero ya es terminal al inicio,
 no necesita crear esas piezas. No hay turnos.
 
+## Cómo revisar la concurrencia
+
+La [cola circular](src/queue.c) mantiene el orden de llegada. El [contrato de la cola](include/queue.h) asigna al mutex del torneo la responsabilidad de sincronizar las operaciones. Esto permite comprobar la estructura de datos por separado de la planificación de los hilos.
+
+Ejecuta `make unit` para aislar las reglas y la cola, y `make test` para incluir la integración. El caso `test_single_slot_queue`, preparado con asistencia de IA, comprueba que un intento de inserción en una cola llena y una extracción sin destino conservan el cliente pendiente. La prueba cubre el contrato FIFO de un solo espacio. Las interacciones entre hilos se ejercitan en integración.
+
 ## Compilar y ejecutar
 
 Requiere Unix con GCC, Make y soporte POSIX Threads. Las pruebas de integración
