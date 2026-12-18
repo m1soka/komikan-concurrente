@@ -194,6 +194,22 @@ static void test_failure_modes(void)
     assert(load_text(&config, "fail_mode=abandon\n"));
 }
 
+static void test_single_slot_queue(void)
+{
+    queue_t queue;
+    size_t id = 0;
+    assert(queue_init(&queue, 1));
+    for (size_t next = 1; next <= 100; ++next) {
+        assert(queue_push(&queue, next));
+        assert(!queue_push(&queue, next + 1));
+        assert(!queue_pop(&queue, NULL));
+        assert(queue_size(&queue) == 1);
+        assert(queue_pop(&queue, &id) && id == next);
+        assert(queue_size(&queue) == 0);
+    }
+    queue_destroy(&queue);
+}
+
 static void test_queue(void)
 {
     queue_t queue;
@@ -234,6 +250,7 @@ int main(void)
     test_config();
     test_interruptible_config();
     test_failure_modes();
+    test_single_slot_queue();
     test_queue();
     puts("OK config/queue: validación estricta, overflow, transacciones y FIFO circular");
     return EXIT_SUCCESS;
