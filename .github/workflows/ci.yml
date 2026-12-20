@@ -11,7 +11,7 @@ jobs:
           make zip
           mkdir -p work/entrega
           python3 -m zipfile -e komikan-concurrente.zip work/entrega
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: komikan-concurrente
           path: work/entrega/
