@@ -4,7 +4,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: make test
       - name: Preparar entrega
         run: |
@@ -20,7 +20,7 @@ jobs:
   sanitizers:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: ASan y UBSan
         run: make asan
       - name: Comprobar fugas en unitarios, fallos y cierre con SIGINT
