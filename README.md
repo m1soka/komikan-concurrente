@@ -263,3 +263,9 @@ En la ejecución de GitHub Actions del PR, la sección Artifacts permite descarg
 `komikan-concurrente.zip`, con fuentes, pruebas, documentación y manifiesto SHA-256.
 La descarga de este repositorio privado requiere iniciar sesión en GitHub.
 También puedes generar exactamente el paquete local mediante `make zip`.
+
+## Qué aprendí
+
+Aprendí a separar las reglas del tablero de la coordinación de los hilos. Una cola de capacidad uno permite comprobar un caso difícil de ver en una partida completa. Al llenarse, debe rechazar la siguiente inserción sin perder al jugador que ya estaba esperando.
+
+El código propio se distribuye con [licencia MIT](LICENSE).
